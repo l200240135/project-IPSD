@@ -59,7 +59,7 @@ Kalau ada yang ingin mengubah bagian ini, kabari dua anggota lain dulu karena ko
 - **Kunci data:** `event_id` dari USGS.
 - **Kategori kedalaman:** Shallow < 70 km, Intermediate 70–300 km, Deep > 300 km.
 - **Kategori magnitudo (usulan, belum final):** Minor < 4, Light 4 sampai < 5, Moderate 5 sampai < 6, Strong ≥ 6.
-- **Magnitudo atau kedalaman negatif (usulan, belum final):** diterima, karena bisa sah untuk gempa sangat kecil atau sumber di atas permukaan laut. Yang dikarantina: field wajib kosong, magnitudo di luar -3 sampai 10, atau kedalaman di luar -10 sampai 1000 km.
+- **Magnitudo atau kedalaman negatif:** diterima, karena bisa sah untuk gempa sangat kecil atau sumber di atas permukaan laut. Yang dikarantina: field wajib kosong, magnitudo di luar -3 sampai 10, atau kedalaman di luar -10 sampai 1000 km.
 
 ## Tabel di Supabase
 
