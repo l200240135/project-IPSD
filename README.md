@@ -80,21 +80,6 @@ Kalau ada yang ingin mengubah bagian ini, kabari dua anggota lain dulu karena ko
 3. **Transform & load:** menyusul (`02_transform_load.ipynb`).
 4. **Dashboard:** menyusul (`app.py`).
 
-## Cara kerja di GitHub
-
-Kerjakan di branch masing-masing dan commit dari akun sendiri, karena kontribusi individu dinilai dari commit.
-
-```bash
-git clone https://github.com/l200240135/project-IPSD.git
-cd project-IPSD
-git switch daffa          # ganti dengan branch sendiri
-
-git add nama_file
-git commit -m "Jelaskan perubahannya"
-git push
-```
-
-Kalau bagianmu sudah berjalan, buka pull request ke `main`.
 
 > **Jangan pernah commit password atau connection string Supabase.** Simpan di Colab Secrets dan Streamlit Secrets. Kalau terlanjur ter-commit, segera ganti password database-nya.
 
