@@ -42,9 +42,14 @@ CREATE TABLE IF NOT EXISTS events (
     event_time_utc      TIMESTAMPTZ NOT NULL,
     updated_at_utc      TIMESTAMPTZ,
 
-    magnitude           DOUBLE PRECISION NOT NULL CHECK (magnitude >= 0),
+    -- Nilai negatif sah: magnitudo < 0 = gempa sangat kecil,
+    -- kedalaman < 0 = sumber di atas permukaan laut.
+    -- Rentang di bawah hanya menolak nilai yang mustahil.
+    magnitude           DOUBLE PRECISION NOT NULL
+        CONSTRAINT events_magnitude_check CHECK (magnitude BETWEEN -3 AND 10),
     magnitude_type      TEXT,
-    depth_km            DOUBLE PRECISION NOT NULL CHECK (depth_km >= 0),
+    depth_km            DOUBLE PRECISION NOT NULL
+        CONSTRAINT events_depth_km_check CHECK (depth_km BETWEEN -10 AND 1000),
     latitude            DOUBLE PRECISION NOT NULL CHECK (latitude BETWEEN -90 AND 90),
     longitude           DOUBLE PRECISION NOT NULL CHECK (longitude BETWEEN -180 AND 180),
 
@@ -75,6 +80,15 @@ CREATE TABLE IF NOT EXISTS events (
     CHECK (event_hour_utc = EXTRACT(HOUR FROM event_time_utc AT TIME ZONE 'UTC')),
     CHECK (day_of_week = EXTRACT(ISODOW FROM event_time_utc AT TIME ZONE 'UTC'))
 );
+
+-- Untuk database yang telanjur memakai versi lama (CHECK >= 0):
+-- CREATE TABLE IF NOT EXISTS tidak mengubah tabel yang sudah ada.
+ALTER TABLE events
+    DROP CONSTRAINT IF EXISTS events_magnitude_check,
+    DROP CONSTRAINT IF EXISTS events_depth_km_check;
+ALTER TABLE events
+    ADD CONSTRAINT events_magnitude_check CHECK (magnitude BETWEEN -3 AND 10),
+    ADD CONSTRAINT events_depth_km_check CHECK (depth_km BETWEEN -10 AND 1000);
 
 CREATE INDEX IF NOT EXISTS idx_events_time      ON events (event_time_utc);
 CREATE INDEX IF NOT EXISTS idx_events_region    ON events (region, event_time_utc);
