@@ -14,8 +14,8 @@ flowchart LR
 
 | Anggota | Peran utama | File | Branch | Status |
 |---|---|---|---|---|
-| **Rifki** | Peran 1: Ingestion & Time-Window | `01_ingestion.ipynb` | `rifki` | In Progress: kode ada, belum dijalankan di Colab |
-| **Daffa** | Peran 2: Spark & Warehouse | `schema.sql`, `02_transform_load.ipynb` | `daffa` | In Progress: draf `schema.sql` ada di Rifki, belum dijalankan di Supabase |
+| **Rifki** | Peran 1: Ingestion & Time-Window | `01_ingestion.ipynb` | `rifki` | Done (Verified): 4.815 event, 7/7 uji batas PASS, output ada di notebook |
+| **Daffa** | Peran 2: Spark & Warehouse | `schema.sql`, `02_transform_load.ipynb` | `daffa` | In Progress: `schema.sql` sudah ada di `main` |
 | **Vicky** | Peran 3: Dashboard & Deployment | `app.py`, `requirements.txt` | `vicky` | Not Started |
 | **Bertiga** | Peran 4: Arsitektur, QA & Laporan | Laporan PDF | – | Not Started |
 
@@ -25,12 +25,12 @@ Perbarui kolom status setiap ada kemajuan. Pakai label dari dosen: `Not Started`
 - [x] Ambil data USGS per hari dengan batas waktu UTC
 - [x] Tangani pagination, timeout, dan rate limit
 - [x] Ratakan JSON dan samakan tipe data
-- [ ] Jalankan di Colab, simpan notebook beserta output-nya ke branch `rifki`
-- [ ] Screenshot jumlah record (Bagian 4) dan uji batas waktu (Bagian 6)
+- [x] Jalankan di Colab, simpan notebook beserta output-nya ke branch `rifki`
+- [x] Screenshot jumlah record (Bagian 4) dan uji batas waktu (Bagian 6)
 - [ ] Peran 4: diagram arsitektur dan penjelasan uji batas waktu
 
 ### Daffa: PySpark dan Supabase
-- [ ] Minta draf `schema.sql` dari Rifki, periksa, jalankan di Supabase SQL Editor, lalu commit
+- [ ] Jalankan `schema.sql` dari `main` di Supabase SQL Editor
 - [ ] Baca file JSONL dengan skema Spark eksplisit
 - [ ] Pisahkan data valid dan karantina, catat alasan penolakannya
 - [ ] Tambahkan kategori magnitudo, kategori kedalaman, tanggal, jam, hari, dan wilayah
@@ -59,7 +59,7 @@ Kalau ada yang ingin mengubah bagian ini, kabari dua anggota lain dulu karena ko
 - **Kunci data:** `event_id` dari USGS.
 - **Kategori kedalaman:** Shallow < 70 km, Intermediate 70–300 km, Deep > 300 km.
 - **Kategori magnitudo (usulan, belum final):** Minor < 4, Light 4 sampai < 5, Moderate 5 sampai < 6, Strong ≥ 6.
-- **Magnitudo atau kedalaman negatif (usulan, belum final):** masuk karantina, mengikuti contoh di spesifikasi.
+- **Magnitudo atau kedalaman negatif (usulan, belum final):** diterima, karena bisa sah untuk gempa sangat kecil atau sumber di atas permukaan laut. Yang dikarantina: field wajib kosong, magnitudo di luar -3 sampai 10, atau kedalaman di luar -10 sampai 1000 km.
 
 ## Tabel di Supabase
 
@@ -79,7 +79,6 @@ Kalau ada yang ingin mengubah bagian ini, kabari dua anggota lain dulu karena ko
 2. **Database:** jalankan `schema.sql` di Supabase → SQL Editor.
 3. **Transform & load:** menyusul (`02_transform_load.ipynb`).
 4. **Dashboard:** menyusul (`app.py`).
-
 
 
 > **Jangan pernah commit password atau connection string Supabase.** Simpan di Colab Secrets dan Streamlit Secrets. Kalau terlanjur ter-commit, segera ganti password database-nya.
