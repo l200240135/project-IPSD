@@ -15,7 +15,7 @@ flowchart LR
 | Anggota | Peran utama | File | Branch | Status |
 |---|---|---|---|---|
 | **Rifki** | Peran 1: Ingestion & Time-Window | `01_ingestion.ipynb` | `rifki` | Done (Verified): 4.815 event, 7/7 uji batas PASS, output ada di notebook |
-| **Daffa** | Peran 2: Spark & Warehouse | `schema.sql`, `02_transform_load.ipynb` | `daffa` | In Progress: `schema.sql` ada di branch `daffa` |
+| **Daffa** | Peran 2: Spark & Warehouse | `schema.sql`, `02_transform_load.ipynb` | `daffa` | In Progress: `schema.sql` sudah ada di `main` |
 | **Vicky** | Peran 3: Dashboard & Deployment | `app.py`, `requirements.txt` | `vicky` | Not Started |
 | **Bertiga** | Peran 4: Arsitektur, QA & Laporan | Laporan PDF | – | Not Started |
 
@@ -30,7 +30,7 @@ Perbarui kolom status setiap ada kemajuan. Pakai label dari dosen: `Not Started`
 - [ ] Peran 4: diagram arsitektur dan penjelasan uji batas waktu
 
 ### Daffa: PySpark dan Supabase
-- [ ] Periksa `schema.sql` di branch `daffa`, lalu jalankan di Supabase SQL Editor
+- [ ] Jalankan `schema.sql` dari `main` di Supabase SQL Editor
 - [ ] Baca file JSONL dengan skema Spark eksplisit
 - [ ] Pisahkan data valid dan karantina, catat alasan penolakannya
 - [ ] Tambahkan kategori magnitudo, kategori kedalaman, tanggal, jam, hari, dan wilayah
